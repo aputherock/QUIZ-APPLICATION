@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>"
+    />
+    <title>Computer Fundamentals Quiz</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        font-family: system-ui, sans-serif;
+        min-height: 100vh;
+        padding: 16px;
+        background: linear-gradient(150deg, #4527a0, #00838f);
+        color: #1d1640;
+      }
+      main {
+        max-width: 600px;
+        margin: auto;
+        background: #fff;
+        border-radius: 22px;
+        padding: 20px;
+      }
+      h1 {
+        font-size: 1.6rem;
+        color: #4527a0;
+        margin-bottom: 10px;
+      }
+      p {
+        margin: 8px 0;
+        line-height: 1.5;
+      }
+      button {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        margin-top: 10px;
+        border-radius: 14px;
+        border: 2px solid #d9d3f5;
+        background: #f6f4ff;
+        color: #1d1640;
+        font:
+          600 1rem system-ui,
+          sans-serif;
+        text-align: left;
+        cursor: pointer;
+      }
+      button:disabled {
+        cursor: default;
+      }
+      button:focus-visible {
+        outline: 3px solid #ff9800;
+      }
+      .go {
+        background: #ff4f81;
+        border-color: #ff4f81;
+        color: #fff;
+        text-align: center;
+      }
+      .ok {
+        background: #c8f7d0;
+        border-color: #1b9e4b;
+      }
+      .no {
+        background: #ffd6d6;
+        border-color: #d32f2f;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+      }
+      .bar {
+        height: 10px;
+        background: #eee;
+        border-radius: 9px;
+        margin: 10px 0;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, #ffb300, #ff4f81);
+      }
+      .tag {
+        display: inline-block;
+        background: #ffe9a8;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+      }
+      .big {
+        font-size: 3.2rem;
+        font-weight: 800;
+        color: #ff4f81;
+        text-align: center;
+      }
+      .last {
+        background: #e0f7fa;
+        padding: 12px;
+        border-radius: 12px;
+      }
+      body {
+        background: linear-gradient(120deg, #4527a0, #00838f, #c2185b, #4527a0);
+        background-size: 300% 300%;
+        animation: bg 14s ease infinite;
+      }
+      @keyframes bg {
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+      main {
+        position: relative;
+        box-shadow: 0 20px 50px #0005;
+      }
+      .fly {
+        position: fixed;
+        bottom: -50px;
+        font-size: 1.8rem;
+        opacity: 0.5;
+        pointer-events: none;
+        animation: up linear infinite;
+      }
+      @keyframes up {
+        to {
+          transform: translateY(-115vh) rotate(360deg);
+        }
+      }
+      .in {
+        animation: in 0.4s ease;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          transform: translateX(40px);
+        }
+      }
+      .ok {
+        animation: pop 0.5s;
+      }
+      @keyframes pop {
+        50% {
+          transform: scale(1.05);
+        }
+      }
+      .no {
+        animation: shake 0.4s;
+      }
+      @keyframes shake {
+        25% {
+          transform: translateX(-8px);
+        }
+        75% {
+          transform: translateX(8px);
+        }
+      }
+      button {
+        transition: transform 0.15s;
+      }
+      button:not(:disabled):hover {
+        transform: translateY(-2px);
+      }
+      .fall {
+        position: fixed;
+        top: -20px;
+        width: 9px;
+        height: 14px;
+        pointer-events: none;
+        animation: fall 2.5s linear forwards;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(720deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+        .fly,
+        .fall {
+          display: none;
+        }
+      }
+      input {
+        width: 100%;
+        padding: 14px;
+        margin-top: 6px;
+        border-radius: 14px;
+        border: 2px solid #7e57c2;
+        font-size: 1rem;
+      }
+      body {
+        padding-bottom: 80px;
+      }
+      footer {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 5;
+        overflow: hidden;
+        white-space: nowrap;
+        padding: 14px 0 calc(14px + env(safe-area-inset-bottom, 0px));
+        background: #1d1640;
+        color: #ffe9a8;
+        font-weight: 700;
+      }
+      footer span {
+        display: inline-block;
+        padding-left: 100%;
+        animation: move 14s linear infinite;
+      }
+      @keyframes move {
+        to {
+          transform: translateX(-100%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        footer {
+          white-space: normal;
+          text-align: center;
+        }
+        footer span {
+          padding: 0 10px;
+        }
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      main {
+        width: 100%;
+        max-width: 800px;
+        min-height: min(560px, calc(100vh - 110px));
+        margin: auto;
+        padding: clamp(20px, 5vw, 44px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      h1 {
+        font-size: clamp(1.6rem, 4.5vw, 2.3rem);
+        text-align: center;
+      }
+      p,
+      button,
+      input {
+        font-size: clamp(1rem, 2.4vw, 1.2rem);
+      }
+      .pc {
+        display: block;
+        flex: none;
+        width: clamp(120px, 35vw, 180px);
+        margin: 0 auto 12px;
+        animation: bob 3s ease-in-out infinite;
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app"></main>
+    <footer>
+      <span
+        >Developed by Mr. Apurba Goswami | Based on Fundamentals of
+        Computers</span
+      >
+    </footer>
+    <script>
+      // Format: "Question|Correct answer|Wrong|Wrong|Wrong"
+      const Q = [
+        // Basic
+        "What is the full form of CPU?|Central Processing Unit|Central Program Unit|Computer Personal Unit|Control Processing User",
+        "What is called the brain of a computer?|CPU|RAM|Monitor|Hard disk",
+        "Which is an input device?|Keyboard|Monitor|Printer|Speaker",
+        "Which is an output device?|Monitor|Mouse|Scanner|Microphone",
+        "What is the full form of RAM?|Random Access Memory|Read Access Memory|Run All Memory|Random Active Machine",
+        "1 byte = how many bits?|8|4|16|32",
+        "Who is called the father of the computer?|Charles Babbage|Bill Gates|Alan Turing|Steve Jobs",
+        "Which is an operating system?|Linux|MS Word|Chrome|Photoshop",
+        "Which memory loses data on power off?|RAM|ROM|SSD|Hard disk",
+        "1 KB (binary) = how many bytes?|1024|1000|512|2048",
+        "What is the full form of WWW?|World Wide Web|World Whole Web|Wide World Web|World Web Window",
+        "Shortcut to copy?|Ctrl + C|Ctrl + V|Ctrl + X|Ctrl + Z",
+        "Shortcut to undo?|Ctrl + Z|Ctrl + U|Ctrl + Y|Ctrl + A",
+        "Which is a storage device?|Pen drive|Webcam|Joystick|Projector",
+        "What are the physical parts of a computer called?|Hardware|Software|Firmware|Freeware",
+        "Which is a web browser?|Firefox|Windows|Excel|Android",
+        "What is MS Excel mainly used for?|Spreadsheet|Video editing|Drawing|Email",
+        "Which key deletes the character left of the cursor?|Backspace|Delete|Shift|Tab",
+        "Shortcut to paste?|Ctrl + V|Ctrl + P|Ctrl + C|Ctrl + S",
+        "Which is application software?|MS PowerPoint|Linux|BIOS|Device driver",
+        "What does USB stand for?|Universal Serial Bus|United System Bus|Universal System Board|User Serial Backup",
+        "Which device converts paper documents into digital images?|Scanner|Plotter|Printer|Speaker",
+        "Which is the largest unit?|TB|GB|MB|KB",
+        // Intermediate
+        "What does the ALU do?|Arithmetic and logic operations|Stores data permanently|Shows pictures on screen|Connects to the internet",
+        "What is the full form of ROM?|Read Only Memory|Run Only Memory|Random Only Memory|Read Open Memory",
+        "Binary 1010 in decimal?|10|8|12|5",
+        "Decimal 15 in binary?|1111|1010|1101|1001",
+        "Which memory is the fastest?|Register|Cache|RAM|SSD",
+        "Where is the BIOS stored?|ROM / Flash chip|RAM|Only on the hard disk|Cache",
+        "What does a compiler do?|Translates the whole source code|Removes viruses|Compresses files|Types line by line",
+        "Which executes code line by line?|Interpreter|Compiler|Assembler|Linker",
+        "What is an IP address?|A device's address on a network|The computer's password|Processor speed|Size of a file",
+        "What is the full form of LAN?|Local Area Network|Large Area Network|Long Access Node|Local Access Net",
+        "Which is the secure version of HTTP?|HTTPS|FTP|SMTP|Telnet",
+        "Which protocol sends email?|SMTP|POP3|HTTP|DHCP",
+        "CPU speed is measured in?|GHz|GB|DPI|RPM",
+        "Base of hexadecimal?|16|8|10|2",
+        "Which is system software?|Device driver|MS Paint|VLC player|WhatsApp",
+        "Advantage of an SSD?|No moving parts, so it is fast|Processes without power|Viruses cannot enter|Data is never lost",
+        "ASCII value of 'A'?|65|97|48|90",
+        "What does GUI stand for?|Graphical User Interface|General User Internet|Graphical Unit Input|General Utility Interface",
+        "Which memory sits between the CPU and RAM?|Cache|ROM|Hard disk|Flash drive",
+        "What is the base of the octal number system?|8|2|10|16",
+        "What does a firewall do?|Filters network traffic|Cools the CPU|Stores backups|Speeds up the monitor",
+        "What does URL stand for?|Uniform Resource Locator|Universal Read Link|Uniform Routing Line|User Resource List",
+        "Which is an open source operating system?|Ubuntu|Windows 11|macOS|iOS",
+        "What does booting mean?|Starting up a computer|Deleting files|Printing a page|Formatting a disk",
+        // Advanced
+        "How many layers are in the OSI model?|7|5|4|6",
+        "A router works at which OSI layer?|Network|Physical|Session|Application",
+        "What does DNS do?|Converts domain names to IP|Encrypts files|Assigns IPs automatically|Designs websites",
+        "What does DHCP do?|Assigns IP addresses automatically|Sends email|Scans viruses|Sells domains",
+        "What is virtual memory?|Using disk space like RAM|Keeping files in the cloud|GPU memory|A copy of ROM",
+        "What is a deadlock?|Processes stuck waiting on each other|Hard disk failure|Internet going down|Forgetting a password",
+        "Binary 11111111 in decimal?|255|256|128|127",
+        "A stack follows which order?|LIFO|FIFO|Random|Priority",
+        "A queue follows which order?|FIFO|LIFO|Sorted order|Random",
+        "Time complexity of binary search?|O(log n)|O(n)|O(n²)|O(1)",
+        "What is a kernel?|The core part of an OS|An antivirus|A hardware chip|Browser extension",
+        "How many bits is an IPv6 address?|128|32|64|256",
+        "What does a primary key do?|Uniquely identifies each record|Deletes a table|Encrypts data|Creates duplicates",
+        "What is phishing?|Stealing data with fake messages|Cutting a network cable|Formatting a disk|Software update",
+        "What is SQL used for?|Querying databases|Editing images|Installing an OS|Playing videos",
+        "A feature of RISC?|Small, simple instruction set|Many complex instructions|No registers|Works only with analog",
+        "Which data structure is used in breadth first search?|Queue|Stack|Heap|Tree map",
+        "Which protocol provides reliable delivery?|TCP|UDP|IP|ARP",
+        "How many bits is an IPv4 address?|32|16|64|128",
+        "What is a foreign key used for?|Linking two tables|Encrypting a table|Sorting rows|Deleting a database",
+        "Which scheduling algorithm uses a time quantum?|Round Robin|FCFS|Shortest Job First|Priority",
+        "Which device mainly uses MAC addresses to forward data?|Switch|Repeater|Hub|Modem",
+        "What is ransomware?|Malware that locks files for payment|A free antivirus|A type of firewall|A backup tool",
+      ].map((s) => s.split("|"));
+
+      const app = document.getElementById("app");
+      const mem = {};
+      function load(k) {
+        try {
+          return JSON.parse(localStorage.getItem(k));
+        } catch (e) {
+          return mem[k] || null;
+        }
+      }
+      function save(k, v) {
+        mem[k] = v;
+        try {
+          localStorage.setItem(k, JSON.stringify(v));
+        } catch (e) {}
+      }
+      function mix(a) {
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = (Math.random() * (i + 1)) | 0;
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      let S = load("quizState"); // current quiz
+      if (S && (!S.ans || S.opts.length !== Q.length)) S = null; // old saved format: start again
+      let v = 0; // question on screen: order, index, score, picked
+
+      function esc(t) {
+        return String(t).replace(
+          /[&<>"]/g,
+          (c) => "&#" + c.charCodeAt(0) + ";",
+        );
+      }
+
+      function home() {
+        slide();
+        const last = load("quizLast");
+        app.innerHTML = `<svg class="pc" viewBox="0 0 200 150" role="img" aria-label="Desktop computer">
+  <rect x="20" y="8" width="160" height="102" rx="12" fill="#4527a0"/>
+  <rect x="30" y="18" width="140" height="82" rx="5" fill="#00bcd4"/>
+  <path d="M68 42 50 59l18 17M132 42l18 17-18 17M110 36 90 82" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88 110h24l6 20H82z" fill="#7e57c2"/>
+  <rect x="55" y="130" width="90" height="10" rx="5" fill="#ff4f81"/>
+  </svg>
+  <h1>Computer Fundamentals Quiz</h1>
+  <p>70 questions, from basic to advanced. Once you answer, you can't change it.</p>
+  <p class="last">${last ? `🏆 Last score${last.name ? " by " + esc(last.name) : ""}: <b>${last.score}/${last.total || 50}</b> (${Math.round((last.score * 100) / (last.total || 50))}%)<br>${last.date}` : "No score yet."}</p>
+  <input id="name" placeholder="Enter your full name" aria-label="Enter your full name" maxlength="50" autocomplete="off">
+  <p id="err" role="alert" style="color:#d32f2f"></p>
+  <button class="go" id="start">${S ? "Continue quiz" : "Start quiz"}</button>`;
+        const box = document.getElementById("name");
+        document.getElementById("start").onclick = () => {
+          const name = box.value.trim();
+          if (!name) {
+            document.getElementById("err").textContent =
+              "Please enter your full name.";
+            box.focus();
+            return;
+          }
+          if (!S) {
+            // keep level order, shuffle options
+            S = {
+              i: 0,
+              score: 0,
+              ans: [],
+              opts: Q.map(() => mix([1, 2, 3, 4])),
+            };
+            save("quizState", S);
+          }
+          S.name = name;
+          save("quizState", S);
+          v = S.i;
+          show();
+        };
+      }
+
+      function show() {
+        const q = Q[v],
+          picked = S.ans[v]; // undefined until answered
+        const level =
+          v < 23 ? "🟢 Basic" : v < 47 ? "🟡 Intermediate" : "🔴 Advanced";
+        app.innerHTML = `<div class="row"><span>Question ${v + 1}/${Q.length}</span><span>Score: ${S.score}</span></div>
+  <div class="bar"><i style="width:${((v + 1) * 100) / Q.length}%"></i></div>
+  <span class="tag">${level}</span><p><b>${q[0]}</b></p><div id="opts"></div>
+  <div style="display:flex;gap:10px">
+    <button id="prev" style="text-align:center" ${v === 0 ? "hidden" : ""}>Previous</button>
+    <button class="go" id="next" ${picked === undefined ? "hidden" : ""}>${v === Q.length - 1 ? "See result" : "Next question"}</button>
+  </div>`;
+        S.opts[v].forEach((n) => {
+          const b = document.createElement("button");
+          b.textContent = q[n];
+          if (picked !== undefined) {
+            // answered: view only
+            b.disabled = true;
+            if (n === 1) {
+              b.classList.add("ok");
+              b.textContent += " ✅";
+            } else if (n === picked) {
+              b.classList.add("no");
+              b.textContent += " ❌";
+            }
+          }
+          b.onclick = () => {
+            if (S.ans[v] !== undefined) return; // answer lock
+            S.ans[v] = n;
+            if (n === 1) S.score++;
+            save("quizState", S);
+            show();
+          };
+          document.getElementById("opts").appendChild(b);
+        });
+        document.getElementById("prev").onclick = () => {
+          v--;
+          slide();
+          show();
+        };
+        document.getElementById("next").onclick = () => {
+          if (v === Q.length - 1) return finish();
+          v++;
+          if (v > S.i) {
+            S.i = v;
+            save("quizState", S);
+          }
+          slide();
+          show();
+        };
+      }
+
+      function finish() {
+        const score = S.score;
+        const name = S.name;
+        save("quizLast", {
+          name,
+          score,
+          total: Q.length,
+          date: new Date().toLocaleString(),
+        });
+        S = null;
+        save("quizState", null);
+        const msg =
+          score === 70
+            ? "Perfect score! You are a computer champion! 🏆"
+            : score >= 50
+              ? "Excellent work! You have a strong grip on computer fundamentals. 🌟"
+              : score >= 30
+                ? "Good effort! A little more practice will take you higher. 👍"
+                : score >= 20
+                  ? "You are below 30. Revise the basics and try again. 📘"
+                  : "You need to improve. Study the fundamentals and give it another try. 💪";
+        app.innerHTML = `<h1 style="text-align:center">${esc(name)}, you scored ${score}</h1><div class="big">${score}/${Q.length}</div>
+  <p style="text-align:center">${msg}</p><button class="go" id="home">Go home</button>`;
+        document.getElementById("home").onclick = home;
+        slide();
+        if (score >= 50) confetti();
+      }
+      function fx(cls, style, text) {
+        const e = document.createElement("span");
+        e.className = cls;
+        e.style.cssText = style;
+        e.textContent = text || "";
+        document.body.appendChild(e);
+        return e;
+      }
+      ["💻", "🖱️", "⌨️", "💾", "🖥️", "📱", "🔌", "💿"].forEach((t, i) =>
+        fx(
+          "fly",
+          `left:${i * 12 + 3}%;animation-duration:${9 + (i % 4) * 3}s;animation-delay:-${i * 2}s`,
+          t,
+        ),
+      );
+      function slide() {
+        app.classList.remove("in");
+        void app.offsetWidth;
+        app.classList.add("in");
+      }
+      function confetti() {
+        for (let i = 0; i < 70; i++) {
+          const e = fx(
+            "fall",
+            `left:${Math.random() * 100}%;background:hsl(${i * 37},90%,55%);animation-delay:${Math.random()}s`,
+          );
+          setTimeout(() => e.remove(), 3600);
+        }
+      }
+      home();
+    </script>
+  </body>
+</html>
